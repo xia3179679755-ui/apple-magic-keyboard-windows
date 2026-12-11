@@ -114,6 +114,20 @@ powershell.exe -ExecutionPolicy Bypass -File .\Install-AppleMagicKeyboardMapping
 > 1. Windows 普通键盘钩子不能可靠区分物理键盘设备，映射启用期间会影响其他连接的 Windows 键盘。
 > 2. `Fn` 键由键盘硬件处理，AutoHotkey 无法单独识别它；功能键和媒体键行为仍由 Apple 驱动决定。
 
+## 用了哪些语言，为什么用
+
+| 语言 | 负责什么 | 为什么用它 |
+|---|---|---|
+| **PowerShell** | 安装器：设备检测、SHA-256 与 Authenticode 校验、调用 Apple 官方安装器、`pnputil` 重扫、可选映射的安装与卸载。 | Windows 在每个受支持版本上自带 PowerShell 5.1，脚本不需要额外安装任何东西。它原生具备本任务恰好需要的 API —— `Get-FileHash`、`Get-AuthenticodeSignature`、`pnputil` —— 无需封装库。`Set-StrictMode` 配合 `$ErrorActionPreference = 'Stop'` 会把任何校验失败变成硬中止，这正是驱动安装器必须做到的。 |
+| **AutoHotkey v2** | 可选键位映射层：Command→Ctrl、Control→Win、Option→Alt。 | 映射需要底层键盘钩子与逐键拦截，PowerShell 做不到。AutoHotkey 是为此而生的最小、最通用工具，单个 `.ahk` 文件读一遍就能审计完。它作为独立可选项发布，驱动安装本身因此保持零依赖。 |
+| **Markdown** | 本文档。 | 安装流程涉及校验和验证与签名信任，读者必须严格照做。纯 Markdown 在任何地方都能渲染，也能干净地做 diff。 |
+
+### 为什么不用编译型辅助程序
+
+用 C 或 C# 写辅助程序要额外构建、还要有自己的签名，别人才敢信。以纯文本发布的脚本可以在以管理员权限运行之前被逐行阅读 —— 这就是关键所在。
+
+---
+
 ## 目录结构
 
 ```text
