@@ -152,3 +152,7 @@ apple-magic-keyboard-windows/
 ---
 
 本项目仅分发 Apple 官方驱动与安装辅助脚本，驱动版权归 Apple Inc. 所有。
+
+## 许可
+
+[MIT](LICENSE) © 2026 Lily Sterling

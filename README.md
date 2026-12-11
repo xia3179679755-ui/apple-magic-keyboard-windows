@@ -152,3 +152,5 @@ apple-magic-keyboard-windows/
 ## License
 
 The scripts and documentation are MIT licensed. The driver binaries remain the property of Apple Inc. under their own terms.
+
+[MIT](LICENSE) © 2026 Lily Sterling
