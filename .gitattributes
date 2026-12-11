@@ -1,3 +1,5 @@
-*.exe binary
-*.ps1 text eol=crlf
-*.md text eol=lf
+# 语言统计规则：安装脚本是主体，PowerShell 即主语言。
+# AutoHotkey 映射脚本保留统计，体现可选组件的存在。
+
+*.ps1               linguist-language=PowerShell
+mapping/*.ahk       linguist-language=AutoHotkey
