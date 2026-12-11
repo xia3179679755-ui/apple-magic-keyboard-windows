@@ -114,6 +114,20 @@ Or exit the script from the AutoHotkey tray menu to restore the default layout t
 > 1. Ordinary Windows keyboard hooks cannot reliably distinguish physical keyboards, so while the mapping is active it also affects any other Windows keyboard you connect.
 > 2. The `Fn` key is handled by the keyboard hardware. AutoHotkey cannot see it on its own; function and media key behaviour still depends on the Apple driver.
 
+## Languages and why each one
+
+| Language | What it owns | Why this language |
+|---|---|---|
+| **PowerShell** | The installers: device detection, SHA-256 and Authenticode verification, running Apple's own installers, `pnputil` rescan, and the optional remapping install/uninstall. | Windows ships PowerShell 5.1 on every supported system, so the scripts need nothing installed. It also exposes exactly the APIs this task requires — `Get-FileHash`, `Get-AuthenticodeSignature`, `pnputil` — natively, with no wrapper library. `Set-StrictMode` plus `$ErrorActionPreference = 'Stop'` turns any failed check into a hard stop, which is what a driver installer must do. |
+| **AutoHotkey v2** | The optional key-remapping layer: Command→Ctrl, Control→Win, Option→Alt. | Remapping needs a low-level keyboard hook and per-key interception, which PowerShell cannot do. AutoHotkey is the smallest, most widely used tool for exactly this, and a single `.ahk` file is auditable in one read. It ships as a separate optional component so the driver install stays dependency-free. |
+| **Markdown** | This documentation. | The install path involves checksum verification and signature trust; readers need to follow it exactly. Plain Markdown renders everywhere and diffs cleanly. |
+
+### Why no compiled helper
+
+A C or C# helper would need a build step and a signature of its own before anyone could trust it. Scripts that ship as plain text can be read line by line before being run with administrator rights — which is the point.
+
+---
+
 ## Layout
 
 ```text
